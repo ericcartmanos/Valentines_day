@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentinovosrčna prošnja 🌹</title>
+  <style>
+    :root{
+      --bg1:#fff1f6;
+      --bg2:#ffe4ef;
+      --card:#ffffffcc;
+      --text:#3a1f2b;
+      --accent:#ff3b7a;
+      --accent2:#ff8bb0;
+      --shadow: 0 18px 60px rgba(30,10,20,.18);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #ffffff 0%, transparent 45%),
+        radial-gradient(900px 600px at 80% 30%, #ffffff 0%, transparent 40%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    /* floating hearts background */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.6;
+      filter: blur(.2px);
+    }
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      transform: rotate(45deg);
+      background: rgba(255,59,122,.28);
+      animation: floatUp linear infinite;
+      border-radius: 4px;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      background: rgba(255,59,122,.28);
+      border-radius:50%;
+    }
+    .heart:before{ left:-7px; top:0; }
+    .heart:after{ left:0; top:-7px; }
+    @keyframes floatUp{
+      from{ transform:translateY(30vh) rotate(45deg); }
+      to{ transform:translateY(-120vh) rotate(45deg); }
+    }
+
+    canvas#roses{
+      position:fixed; inset:0;
+      pointer-events:none;
+    }
+
+    .card{
+      width:min(920px, 92vw);
+      border-radius:26px;
+      background:var(--card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      padding: 22px 22px 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .topRow{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .title h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0;
+      opacity:.85;
+      font-size: 14px;
+    }
+
+    .uploader{
+      display:none;
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items:center;
+      margin-top:12px;
+    }
+    @media (max-width: 760px){
+      .content{ grid-template-columns: 1fr; }
+    }
+
+    .photoWrap{
+      display:grid;
+      place-items:center;
+      padding: 14px;
+      border-radius:22px;
+      background: rgba(255,255,255,.6);
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .photo{
+      width:min(360px, 84vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 14px 35px rgba(0,0,0,.12);
+      background:
+        radial-gradient(120px 120px at 30% 20%, rgba(255,255,255,.9), transparent 60%),
+        linear-gradient(135deg, #ffe0ec, #ffd1e2);
+      display:grid;
+      place-items:center;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+
+    .rightSide{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      align-items:center;
+      justify-content:center;
+      padding: 12px 10px;
+      text-align:center;
+    }
+
+    .question{
+      font-size: clamp(22px, 3.2vw, 34px);
+      font-weight: 800;
+      margin: 0;
+      color: #2b1220;
+    }
+    .note{
+      margin:0;
+      font-size:14px;
+      opacity:.82;
+      max-width: 38ch;
+    }
+
+    .btnRow{
+      position:relative;
+      width: min(420px, 90%);
+      height: 92px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 14px;
+      margin-top: 6px;
+      user-select:none;
+    }
+    button{
+      border:0;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing:.4px;
+      cursor:pointer;
+      box-shadow: 0 12px 26px rgba(0,0,0,.12);
+      transition: transform .12s ease, filter .12s ease;
+      font-size: 15px;
+    }
+    button:active{ transform: scale(.98); }
+
+    #yes{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      min-width: 140px;
+    }
+    #yes:hover{ filter: brightness(1.02); transform: translateY(-1px); }
+
+    #no{
+      background: rgba(255,255,255,.92);
+      color: #53243a;
+      border: 1px solid rgba(0,0,0,.08);
+      min-width: 140px;
+      position:absolute;
+      right: 20px;
+      top: 18px;
+    }
+
+    .hamsterBox{
+      width: min(440px, 92%);
+      border-radius: 22px;
+      padding: 12px 10px 6px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .success{
+      display:none;
+      margin-top:8px;
+      font-weight: 800;
+      color:#2b1220;
+      background: rgba(255,255,255,.8);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    .tiny{
+      font-size: 12px;
+      opacity:.7;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="roses"></canvas>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="topRow">
+      <div class="title">
+        <h1>Moja najdražja ❤️</h1>
+        <p class="subtitle">V tvoji prisotnosti moje srce najde svojo pravo radost in najslajši mir</p>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="photoWrap">
+        <div class="photo" id="photoFrame">
+          <img id="userImg" src="YOUR_PHOTO_HERE.jpg" alt="Tvoja fotografija" />
+        </div>
+      </div>
+
+      <div class="rightSide">
+        <p class="question">Will you be my Valentine? 💘</p>
+        <p class="note">Obstaja samo en pravilen odgovor.</p>
+
+        <div class="btnRow" id="btnRow">
+          <button id="yes">DA 💖</button>
+          <button id="no" aria-disabled="true">NE 🙈</button>
+        </div>
+
+        <div class="hamsterBox">
+          <!-- Cute hamster SVG -->
+          <svg viewBox="0 0 520 260" width="100%" height="160" role="img" aria-label="Cute hamster">
+            <defs>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="1.2" />
+              </filter>
+            </defs>
+
+            <!-- shadow -->
+            <ellipse cx="260" cy="214" rx="160" ry="26" fill="rgba(0,0,0,.08)" filter="url(#soft)"></ellipse>
+
+            <!-- body -->
+            <ellipse cx="260" cy="140" rx="170" ry="110" fill="#f6caa2"></ellipse>
+            <ellipse cx="260" cy="150" rx="130" ry="90" fill="#ffe7d5"></ellipse>
+
+            <!-- ears -->
+            <ellipse cx="140" cy="78" rx="42" ry="50" fill="#f6caa2"></ellipse>
+            <ellipse cx="380" cy="78" rx="42" ry="50" fill="#f6caa2"></ellipse>
+            <ellipse cx="142" cy="86" rx="26" ry="30" fill="#ffb6c8"></ellipse>
+            <ellipse cx="378" cy="86" rx="26" ry="30" fill="#ffb6c8"></ellipse>
+
+            <!-- cheeks -->
+            <ellipse cx="150" cy="148" rx="38" ry="26" fill="#ff9db6" opacity=".65"></ellipse>
+            <ellipse cx="370" cy="148" rx="38" ry="26" fill="#ff9db6" opacity=".65"></ellipse>
+
+            <!-- eyes -->
+            <circle cx="205" cy="128" r="14" fill="#2a1a16"></circle>
+            <circle cx="315" cy="128" r="14" fill="#2a1a16"></circle>
+            <circle cx="200" cy="123" r="4.5" fill="#fff"></circle>
+            <circle cx="310" cy="123" r="4.5" fill="#fff"></circle>
+
+            <!-- nose -->
+            <path d="M260 142
+                     c-10 0-18 7-18 14
+                     c0 10 10 16 18 16
+                     c8 0 18-6 18-16
+                     c0-7-8-14-18-14z"
+                  fill="#d46b7a"></path>
+
+            <!-- mouth -->
+            <path d="M260 172
+                     c-10 0-18 8-18 16
+                     c0 10 10 18 18 18
+                     c8 0 18-8 18-18
+                     c0-8-8-16-18-16z"
+                  fill="#fff" opacity=".9"></path>
+            <path d="M260 170
+                     c0 16-16 18-26 10" stroke="#7b3a49" stroke-width="4" fill="none" stroke-linecap="round"></path>
+            <path d="M260 170
+                     c0 16 16 18 26 10" stroke="#7b3a49" stroke-width="4" fill="none" stroke-linecap="round"></path>
+
+            <!-- tiny heart the hamster holds -->
+            <g transform="translate(260 196)">
+              <path d="M0 0
+                       c-10-12-34-8-34 12
+                       c0 24 34 42 34 42
+                       s34-18 34-42
+                       c0-20-24-24-34-12z"
+                    fill="#ff3b7a"></path>
+            </g>
+
+            <!-- paws -->
+            <ellipse cx="195" cy="198" rx="30" ry="22" fill="#ffe7d5"></ellipse>
+            <ellipse cx="325" cy="198" rx="30" ry="22" fill="#ffe7d5"></ellipse>
+
+            <!-- whiskers -->
+            <path d="M188 156 h-64" stroke="#7b3a49" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+            <path d="M188 172 h-72" stroke="#7b3a49" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+            <path d="M332 156 h64" stroke="#7b3a49" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+            <path d="M332 172 h72" stroke="#7b3a49" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+          </svg>
+        </div>
+
+        <div class="success" id="successMsg">O, kakšna radost! 🌹💖 Naredila si me najsrečnejšega na svetu!</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Floating hearts background ---
+    const heartsWrap = document.getElementById('hearts');
+    const HEARTS = 26;
+    for (let i = 0; i < HEARTS; i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const left = Math.random() * 100;
+      const size = 10 + Math.random()*16;
+      const dur = 7 + Math.random()*9;
+      const delay = -Math.random()*dur;
+      h.style.left = left + 'vw';
+      h.style.bottom = (-20 - Math.random()*30) + 'vh';
+      h.style.width = size + 'px';
+      h.style.height = size + 'px';
+      h.style.animationDuration = dur + 's';
+      h.style.animationDelay = delay + 's';
+      h.style.opacity = (0.25 + Math.random()*0.45).toFixed(2);
+      heartsWrap.appendChild(h);
+    }
+
+    // Photo is now embedded directly in the HTML
+
+    // --- "No" button dodges the cursor (can't be clicked) ---
+    const noBtn = document.getElementById('no');
+    const row = document.getElementById('btnRow');
+
+    function moveNoButton(){
+      const r = row.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 8;
+
+      const maxX = r.width - btnRect.width - padding;
+      const maxY = r.height - btnRect.height - padding;
+
+      const x = padding + Math.random() * Math.max(1, maxX - padding);
+      const y = padding + Math.random() * Math.max(1, maxY - padding);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.right = 'auto';
+    }
+
+    // Start with a random position to make it funny
+    setTimeout(moveNoButton, 250);
+
+    // Dodge on hover / near touch
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    row.addEventListener('mousemove', (e) => {
+      const nb = noBtn.getBoundingClientRect();
+      const dx = e.clientX - (nb.left + nb.width/2);
+      const dy = e.clientY - (nb.top + nb.height/2);
+      const dist = Math.hypot(dx, dy);
+      if (dist < 90) moveNoButton();
+    });
+
+    // If someone manages to click it, still refuse 😄
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // --- Roses fireworks (canvas particle system) ---
+    const canvas = document.getElementById('roses');
+    const ctx = canvas.getContext('2d');
+
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = [];
+    let animating = false;
+
+    function spawnBurst(x, y, count = 120){
+      const emojis = ["🌹","💐","🌸","🌷","✨","💖"];
+      for (let i=0; i<count; i++){
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.8 + Math.random() * 6.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2 + Math.random()*2.5),
+          g: 0.12 + Math.random()*0.08,
+          life: 70 + Math.random()*50,
+          rot: Math.random()*Math.PI*2,
+          vr: (-0.18 + Math.random()*0.36),
+          size: 18 + Math.random()*16,
+          alpha: 1,
+          text: emojis[(Math.random()*emojis.length)|0]
+        });
+      }
+    }
+
+    function tick(){
+      if (!animating) return;
+
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--){
+        const p = particles[i];
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life -= 1;
+        p.alpha = Math.max(0, p.life / 110);
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.font = `${p.size}px ui-sans-serif, system-ui, Apple Color Emoji, Segoe UI Emoji`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.text, 0, 0);
+        ctx.restore();
+
+        // remove
+        if (p.life <= 0 || p.y > window.innerHeight + 80 || p.x < -80 || p.x > window.innerWidth + 80){
+          particles.splice(i, 1);
+        }
+      }
+
+      if (particles.length === 0){
+        animating = false;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // YES click -> show message + fireworks of roses
+    const yesBtn = document.getElementById('yes');
+    const success = document.getElementById('successMsg');
+
+    yesBtn.addEventListener('click', () => {
+      success.style.display = 'inline-block';
+
+      // multiple bursts like fireworks
+      const centerX = window.innerWidth * 0.55;
+      const centerY = window.innerHeight * 0.35;
+
+      spawnBurst(centerX, centerY, 140);
+      spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.25, 110);
+      spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.22, 110);
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.18, 120);
+
+      animating = true;
+      tick();
+
+      // optional: stop No from moving once she said yes
+      noBtn.removeEventListener('mouseenter', moveNoButton);
+    });
+  </script>
+</body>
+</html>
